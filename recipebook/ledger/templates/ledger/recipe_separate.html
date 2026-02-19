@@ -3,14 +3,19 @@
 
 {% block content %}
     <ul>
-        <h2><b>{{ name }}</b></h2>
-        <h3><b>Ingredients:</b></h3>
+        <h2><b>{{ recipe.name }}</b></h2>
         <ul>
-            {% for ingredient in ingredients %}
-                <li>{{ ingredient.quantity }} of {{ ingredient.name }}</li>
-            {% endfor %}
+            <h3><b>Ingredients:</b></h3>
+            <ul>
+                {% for ingredient in recipe.ingredients.all %}
+                    <li>{{ ingredient }}</li>
+                    {% empty %}
+                        <li>No ingredients listed for this recipe.</li>
+                {% endfor %}
+            </ul>
         </ul>
-        <br></br>
+        <br>
+        Want to know more recipes?
         <a href="/recipes/list">Back to Home Page</a>
     </ul>
 {% endblock %}
