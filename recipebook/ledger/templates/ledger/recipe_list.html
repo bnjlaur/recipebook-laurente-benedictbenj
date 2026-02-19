@@ -3,16 +3,23 @@
 
 {% block content %}
     <ul>
-        {% for recipe in recipes %}
-            <a href="{{ recipe.link }}">
-                <h2><b>{{ recipe.name }}</b></h2>
-            <a>
-            <h3><b>Ingredients:</b></h3>
+        {% for recipe in recipe_list %}
+            <h2><b>{{ recipe.name }}</b></h2>
             <ul>
-                {% for ingredient in recipe.ingredients %}
-                    <li>{{ ingredient.quantity }} of {{ ingredient.name }}</li>
-                {% endfor %}
+                <h3><b>Ingredients:</b></h3>
+                <ul>
+                    {% for ingredient in recipe.ingredients.all %}
+                        <li>{{ ingredient.ingredient.name }}</li>
+                        {% empty %}
+                            <li>No ingredients listed for this recipe.</li>
+                    {% endfor %}
+                </ul>
+                <br>
+                See {{ recipe.name }} to get exact quantities.
+                <a href="{{ recipe.get_absolute_url }}"><i>Go to {{ recipe.name }}</i></a>
             </ul>
+            {% empty %}
+                <li>No recipes found.</li>
         {% endfor %}
     </ul>
 {% endblock %}
