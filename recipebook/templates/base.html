@@ -1,32 +1,45 @@
-{% load static %}
 <!DOCTYPE html>
+
+{% load static %}
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static 'header.css' %}">
-    <link rel="stylesheet" href="{% static 'sidetab.css' %}">
-    <title>Recipe Book</title>
+    {% block title %}<title>Recipe Book</title>{% endblock %}
 </head>
 
 <body>
-    <input type="checkbox" id="side-tab-toggle" style="display: none;">
+    {% block header %}
+        <link rel="stylesheet" href="{% static 'css/header.css' %}">
+        <link rel="stylesheet" href="{% static 'css/sidetab.css' %}">
+        <input type="checkbox" id="side-tab-toggle" style="display: none;">
 
-    <div id="header">
-        <label for="side-tab-toggle" class="hamburger">☰</label>
-        <a href="/recipes/list"><img src="{% static 'images/recipelogo.png' %}" alt="Recipe Book Logo" id="logo" width="75" height="75"></a>
-        <h1 class="project-name">Recipe Book</h1>
-    </div>
+        <div id="header">
+            <label for="side-tab-toggle" class="hamburger">☰</label>
+            <a href="/recipes/list"><img src="{% static 'images/recipelogo.png' %}" alt="Recipe Book Logo" id="logo" width="75" height="75"></a>
+            <h1 class="project-name">Recipe Book</h1>
 
-    <div id="side-tab">
-        <nav>
-            <li><a href="/recipes/list">Home</a></li>
-            <li><a href="/recipes/list">All Recipes</a></li>
-            <li><a href="/add">Add Recipe</a></li>
-            <li><a href="/about">About</a></li>
-            <li><a href="/admin">Admin</a></li>
-        </nav>
-    </div>
+            <div class="page-title">
+                {% block pagetitle %}{% endblock %}
+            </div>
+
+            {% if user.is_authenticated %}
+                <div class="user-section">
+                    {%block user_greeting %}
+                    {% endblock %}
+                </div>
+            {% else %}
+                <div class="login-section">
+                    <a href="{% url 'login' %}">Login</a>
+                </div>
+            {% endif %}
+        </div>
+
+        {% block login %}
+        {% endblock %}
+        {% block sidetab %}
+        {% endblock %}
+    {% endblock %}
 
     <div id="contents">
         {% block content %}
