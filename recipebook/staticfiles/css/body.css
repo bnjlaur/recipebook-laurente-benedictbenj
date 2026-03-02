@@ -9,6 +9,13 @@
   font-style: normal;
 }
 
+.comfortaa-regular{
+  font-family: "Comfortaa", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+}
+
 body {
     background-color:#d4c5a7;
     margin: 0;

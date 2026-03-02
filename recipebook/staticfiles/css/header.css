@@ -12,7 +12,7 @@
     position: relative;
     z-index: 1001;
     
-    background-image: url("images/marble-product-backdrop-showcase.jpg");
+    background-image: url("../images/marble-product-backdrop-showcase.jpg");
     background-size: cover;
     background-position: center 83%;
 }
@@ -46,12 +46,45 @@
 
 #header .project-name{
     margin-left: 0px;
-    /*padding: top right bottom left*/
-    width: 100%;
-    /*text-align: leftor center or right*/
+    width: 40%;
     text-align: left;
     color: #444;
     font-size: 35px;
     font-family: Georgia, 'Times New Roman', Times, serif;
     text-shadow: 2px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+#header .page-title {
+    height: 100%;
+    width: 30%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    font-size: 10px;
+    font-family: "Comfortaa", sans-serif;
+    text-shadow: 2px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+#header .user-section {
+    height: 100%;
+    width: 30%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+#header .user-section .user-greeting {
+    margin: 0 10px 0 100px;
+    color: #444;
+    font-size: 18px;
+    font-family: 'Mulish', sans-serif;
+}
+
+#header .login-section {
+    height: 100%;
+    width: 30%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-left: 100px;
 }
