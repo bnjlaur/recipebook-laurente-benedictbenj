@@ -1,0 +1,25 @@
+@import url(body.css);
+
+/* study for the variables, need to understand more ! 
+    comment their purposes, possible inputs/outcomes
+*/
+
+#contents {
+    display: flex;
+    width: 100%;
+    margin-top: 50px;
+    margin-left: 50px;
+    z-index: 999;
+    height: 100%;
+}
+
+#contents .context{
+    position: relative;
+    margin: -40px 0 0 -40px;
+    color: #444;
+    transition: transform 1s ease-in-out;
+}
+
+#side-tab-toggle:checked ~ #contents .context{
+    transform: translateX(300px);
+}
