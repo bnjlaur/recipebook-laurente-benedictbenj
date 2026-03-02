@@ -1,25 +1,19 @@
 {% extends 'base.html' %}
 {% block title %}Recipe List{% endblock %}
+{% load static %}
 
 {% block content %}
-    <ul>
-        {% for recipe in recipe_list %}
-            <h2><b>{{ recipe.name }}</b></h2>
+    <link rel="stylesheet" href="{% static 'blkcontent.css' %}">
+    <label for="side-tab-toggle" class="context">
+        <ul>
+            <h2><b>Recipe List</b></h2>
             <ul>
-                <h3><b>Ingredients:</b></h3>
-                <ul>
-                    {% for ingredient in recipe.ingredients.all %}
-                        <li>{{ ingredient.ingredient.name }}</li>
-                        {% empty %}
-                            <li>No ingredients listed for this recipe.</li>
-                    {% endfor %}
-                </ul>
-                <br>
-                See {{ recipe.name }} to get exact quantities.
-                <a href="{{ recipe.get_absolute_url }}"><i>Go to {{ recipe.name }}</i></a>
+                {% for recipe in recipe_list %}
+                    <li><a href="{{ recipe.get_absolute_url }}">{{ recipe.name }}</a></li>
+                    {% empty %}
+                        <li>No recipes found.</li>
+                {% endfor %}
             </ul>
-            {% empty %}
-                <li>No recipes found.</li>
-        {% endfor %}
-    </ul>
+        </ul>
+    </label>
 {% endblock %}

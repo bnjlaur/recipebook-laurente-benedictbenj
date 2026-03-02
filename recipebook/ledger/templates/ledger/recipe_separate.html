@@ -1,21 +1,25 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}Recipe Separate{% endblock %}
 
 {% block content %}
-    <ul>
-        <h2><b>{{ recipe.name }}</b></h2>
+    <link rel="stylesheet" href="{% static 'blkcontent.css' %}">    
+    <label for="side-tab-toggle" class="context">
         <ul>
-            <h3><b>Ingredients:</b></h3>
+            <h2><b>{{ recipe.name }}</b></h2>
             <ul>
-                {% for ingredient in recipe.ingredients.all %}
-                    <li>{{ ingredient }}</li>
-                    {% empty %}
-                        <li>No ingredients listed for this recipe.</li>
-                {% endfor %}
+                <h3><b>Ingredients:</b></h3>
+                <ul>
+                    {% for ingredient in recipe.ingredients.all %}
+                        <li>{{ ingredient }}</li>
+                        {% empty %}
+                            <li>No ingredients listed for this recipe.</li>
+                    {% endfor %}
+                </ul>
             </ul>
+            <br>
+            Want to know more recipes?
+            <a href="/recipes/list">Back to Home Page</a>
         </ul>
-        <br>
-        Want to know more recipes?
-        <a href="/recipes/list">Back to Home Page</a>
-    </ul>
+    </label>
 {% endblock %}
