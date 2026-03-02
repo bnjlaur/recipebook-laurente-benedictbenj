@@ -27,10 +27,10 @@ class Ingredient(models.Model):
 class Recipe(models.Model):
     name = models.CharField(max_length=100)
     author = models.ForeignKey(
-        Profile, 
-        on_delete=models.CASCADE, 
-        related_name='recipes', 
-        null=True, 
+        Profile,
+        on_delete=models.CASCADE,
+        related_name='recipes',
+        null=True,
         blank=True
     )
     created_on = models.DateTimeField(auto_now_add=True)
@@ -45,8 +45,15 @@ class Recipe(models.Model):
 
 class RecipeIngredient(models.Model):
     quantity = models.CharField(max_length=50)
-    ingredient = models.ForeignKey(Ingredient, on_delete=models.CASCADE, related_name='recipe_ingredients')
-    recipe = models.ForeignKey(Recipe, on_delete=models.CASCADE, related_name='recipe_ingredients')
+    ingredient = models.ForeignKey(
+        Ingredient,
+        on_delete=models.CASCADE,
+        related_name='recipe_ingredients'
+    )
+    recipe = models.ForeignKey(
+        Recipe,
+        on_delete=models.CASCADE,
+        related_name='recipe_ingredients')
 
     def __str__(self):
         return '{} - {}'.format(self.ingredient, self.quantity)
@@ -57,6 +64,6 @@ class RecipeIngredient(models.Model):
 
     class Meta:
         ordering = ['quantity']
-        unique_together = ['recipe', 'ingredient'] 
+        unique_together = ['recipe', 'ingredient']
         verbose_name = 'recipe ingredient'
         verbose_name_plural = 'recipe ingredients'
