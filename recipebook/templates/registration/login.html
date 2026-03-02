@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block login %}
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <a href="{% url 'password_reset'%}">Forgot Password?</a>
+        <br/>
+        <br/>
+        <button type="submit">Login</button>
+    </form>
+{% endblock %}
