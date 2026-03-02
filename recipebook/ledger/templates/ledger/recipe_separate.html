@@ -1,12 +1,17 @@
-{% extends 'base.html' %}
+{% extends 'ledger/base_ledger.html' %}
+
 {% load static %}
-{% block title %}Recipe Separate{% endblock %}
+
+{% block title %}<title>Recipe Separate</title>{% endblock %}
+
+{% block pagetitle %}<h2><b>Recipe for {{ recipe.name }}</b></h2>{% endblock %}
 
 {% block content %}
-    <link rel="stylesheet" href="{% static 'blkcontent.css' %}">    
+    <link rel="stylesheet" href="{% static 'css/blkcontent.css' %}">    
     <label for="side-tab-toggle" class="context">
         <ul>
             <h2><b>{{ recipe.name }}</b></h2>
+            <h4>Author: {{ recipe.author }}</h4>
             <ul>
                 <h3><b>Ingredients:</b></h3>
                 <ul>
