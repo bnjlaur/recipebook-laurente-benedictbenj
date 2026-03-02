@@ -48,12 +48,12 @@ class RecipeIngredient(models.Model):
     ingredient = models.ForeignKey(
         Ingredient,
         on_delete=models.CASCADE,
-        related_name='recipe_ingredients'
+        related_name='recipe'
     )
     recipe = models.ForeignKey(
         Recipe,
         on_delete=models.CASCADE,
-        related_name='recipe_ingredients')
+        related_name='ingredients')
 
     def __str__(self):
         return '{} - {}'.format(self.ingredient, self.quantity)
