@@ -5,8 +5,9 @@
 {%block user_greeting %}
     <h3 class="user-greeting"><i>Hello, {{ user.username }}!</i></h3>
     <form action="{% url 'logout' %}" method="post">
-
-    {% include 'registration/logout.html' %}
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
 {% endblock %}
 
 {% block login %}
@@ -17,7 +18,7 @@
         <nav>
             <li><a href="/recipes/list">Home</a></li>
             <li><a href="/recipes/list">All Recipes</a></li>
-            <li><a href="/add">Add Recipe</a></li>
+            <li><a href="/recipe/add">Add Recipe</a></li>
             <li><a href="/about">About</a></li>
             <li><a href="/admin">Admin</a></li>
         </nav>
