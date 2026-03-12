@@ -15,11 +15,20 @@
 
 #contents .context{
     position: relative;
-    margin: -40px 0 0 -40px;
+    margin: -20px -40px 40px 40px;
     color: #444;
     transition: transform 1s ease-in-out;
 }
 
 #side-tab-toggle:checked ~ #contents .context{
     transform: translateX(300px);
+}
+
+#contents .context .for-images img {
+    width: 100%;
+    max-width: 350px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
 }
