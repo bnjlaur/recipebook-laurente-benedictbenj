@@ -1,0 +1,22 @@
+{% extends 'ledger/base_ledger.html' %}
+
+{% load static %}
+
+{% block title %}<title>Recipe Add</title>{% endblock %}
+
+{% block pagetitle %}<h2><b>Add Recipe</b></h2>{% endblock %}
+
+{% block content %}
+    <div class="context">
+        <ul>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }} 
+                <button type="submit">Save Recipe</button>
+            </form>
+            <br>
+            <br>
+            <a href="{% url 'ledger:recipe_list' %}">Cancel and go back</a>
+        </ul>
+    </div>
+{% endblock %}

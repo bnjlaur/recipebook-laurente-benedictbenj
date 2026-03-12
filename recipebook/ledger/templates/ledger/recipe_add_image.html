@@ -1,0 +1,22 @@
+{% extends 'ledger/base_ledger.html' %}
+
+{% load static %}
+
+{% block title %}<title>Recipe Image Add</title>{% endblock %}
+
+{% block pagetitle %}<h2><b>Add Recipe Image</b></h2>{% endblock %}
+
+{% block content %}
+    <div for="side-tab-toggle" class="context">
+        <ul>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.as_p }} 
+                <button type="submit">Save Image</button>
+            </form>
+            <br>
+            <br>
+            <a href="{% url 'ledger:recipe_separate' view.kwargs.pk %}">Cancel and go back</a>
+        </ul>
+    </div>
+{% endblock %}
