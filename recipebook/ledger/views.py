@@ -29,8 +29,9 @@ class RecipeImageCreateView(LoginRequiredMixin, CreateView):
     fields = ['img', 'img_description']
 
     def get_success_url(self):
-        return reverse_lazy('ledger:recipe_separate', kwargs={'pk': self.kwargs['pk']})
-    
+        return reverse_lazy('ledger:recipe_separate',
+                            kwargs={'pk': self.kwargs['pk']})
+
     def form_valid(self, form):
         recipe = Recipe.objects.get(pk=self.kwargs['pk'])
         form.instance.img_recipe = recipe

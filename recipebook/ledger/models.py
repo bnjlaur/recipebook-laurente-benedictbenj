@@ -46,10 +46,13 @@ class Recipe(models.Model):
 class RecipeImage(models.Model):
     img = models.ImageField(upload_to='images', null=False)
     img_description = models.CharField(max_length=255)
-    img_recipe = models.ForeignKey(Recipe, on_delete=models.CASCADE, related_name='images')
+    img_recipe = models.ForeignKey(Recipe,
+                                   on_delete=models.CASCADE,
+                                   related_name='images')
 
     def get_absolute_url(self):
-        return reverse('ledger:recipe_separate', args=[str(self.img_recipe.pk)])
+        return reverse('ledger:recipe_separate',
+                       args=[str(self.img_recipe.pk)])
 
 
 class RecipeIngredient(models.Model):
@@ -76,5 +79,3 @@ class RecipeIngredient(models.Model):
         unique_together = ['recipe', 'ingredient']
         verbose_name = 'recipe ingredient'
         verbose_name_plural = 'recipe ingredients'
-
-    
