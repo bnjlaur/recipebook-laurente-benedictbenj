@@ -6,25 +6,35 @@
 
 {% block pagetitle %}<h2><b>Recipe for {{ recipe.name }}</b></h2>{% endblock %}
 
-{% block content %}
-    <link rel="stylesheet" href="{% static 'css/blkcontent.css' %}">    
-    <label for="side-tab-toggle" class="context">
+{% block content %} 
+    <div class="context">
+        
+        <div class="for-images">
+            {% for image in recipe.images.all %}
+                <img src="{{ image.img.url }}" alt="{{ image.img_description }}">
+            {% empty %}
+                <p>No images for this recipe yet.</p>
+            {% endfor %}
+        </div>
+        
+        <h2><b>{{ recipe.name }}</b></h2>
+        <h4>Author: {{ recipe.author }}</h4>
+        
+        <h3><b>Ingredients:</b></h3>
         <ul>
-            <h2><b>{{ recipe.name }}</b></h2>
-            <h4>Author: {{ recipe.author }}</h4>
-            <ul>
-                <h3><b>Ingredients:</b></h3>
-                <ul>
-                    {% for ingredient in recipe.ingredients.all %}
-                        <li>{{ ingredient }}</li>
-                        {% empty %}
-                            <li>No ingredients listed for this recipe.</li>
-                    {% endfor %}
-                </ul>
-            </ul>
-            <br>
-            Want to know more recipes?
-            <a href="/recipes/list">Back to Home Page</a>
+            {% for ingredient in recipe.ingredients.all %}
+                <li>{{ ingredient }}</li>
+            {% empty %}
+                <li>No ingredients listed for this recipe.</li>
+            {% endfor %}
         </ul>
-    </label>
+        
+        <br>
+        <a href="{% url 'ledger:recipe_add_image' recipe.pk %}">Add Recipe Image</a>
+        
+        <br><br>
+        Want to know more recipes?
+        <a href="/recipes/list">Back to Home Page</a>
+        
+    </div>
 {% endblock %}
