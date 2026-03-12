@@ -20,7 +20,7 @@ class RecipeDetailView(LoginRequiredMixin, DetailView):
 class RecipeCreateView(LoginRequiredMixin, CreateView):
     model = Recipe
     template_name = "ledger/recipe_add.html"
-    fields = ['name', 'author']
+    fields = ['name']
 
 
 class RecipeImageCreateView(LoginRequiredMixin, CreateView):
